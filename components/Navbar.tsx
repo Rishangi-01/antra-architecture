@@ -22,35 +22,31 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Automatically detect active section
+  // Keep the active link aligned with the section crossing the viewport's reading line.
   useEffect(() => {
     const sections = navLinks
       .map((link) => document.getElementById(link.id))
       .filter((section): section is HTMLElement => section !== null);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleSections = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) =>
-              b.intersectionRatio - a.intersectionRatio
-          );
+    const updateActiveSection = () => {
+      const activationPoint = window.innerHeight * 0.35;
+      const active = sections
+        .filter((section) => section.getBoundingClientRect().top <= activationPoint)
+        .pop();
 
-        if (visibleSections.length > 0) {
-          setActiveSection(visibleSections[0].target.id);
-        }
-      },
-      {
-        root: null,
-        rootMargin: "-20% 0px -65% 0px",
-        threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
+      if (active) {
+        setActiveSection(active.id);
       }
-    );
+    };
 
-    sections.forEach((section) => observer.observe(section));
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
 
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, []);
 
   // Close mobile menu when navigating
@@ -77,7 +73,7 @@ export default function Navbar() {
           duration: 0.7,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="sticky top-0 left-0 z-[100] w-full bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-[0_3px_20px_rgba(0,0,0,0.035)]"
+        className="fixed top-0 bg-[#cdd0c2c9] left-0 z-[100] w-full backdrop-blur-xl shadow-[0_3px_20px_rgba(0,0,0,0.035)]"
       >
         <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-10 xl:px-14">
           <div className="h-[76px] lg:h-[86px] flex items-center justify-between">
@@ -94,7 +90,7 @@ export default function Navbar() {
                 width={300}
                 height={75}
                 priority
-                className="w-[190px] sm:w-[220px] lg:w-[260px] xl:w-[290px] h-auto object-contain"
+                className="w-[190px] sm:w-[180px] lg:w-[190px] xl:w-[210px] h-auto object-contain"
               />
             </Link>
 
@@ -120,15 +116,15 @@ export default function Navbar() {
                       aria-current={isActive ? "location" : undefined}
                       className={`relative block py-3 text-[15px] xl:text-[17px] font-semibold whitespace-nowrap transition-colors duration-300 ${
                         isActive
-                          ? "text-[#bd642d]"
-                          : "text-[#101828] hover:text-[#bd642d]"
+                          ? "text-[#304332]"
+                          : "text-[#fff] hover:text-[#304332]"
                       }`}
                     >
                       {link.name}
 
                       {/* ACTIVE UNDERLINE */}
                       <span
-                        className={`absolute bottom-0 left-0 h-[2.5px] rounded-full bg-[#bd642d] transition-all duration-300 ${
+                        className={`absolute bottom-0 left-0 h-[2.5px] rounded-full bg-[#304332] transition-all duration-300 ${
                           isActive ? "w-full" : "w-0"
                         }`}
                       />
@@ -147,7 +143,7 @@ export default function Navbar() {
             >
               <Link
                 href={navbarContentData.contactHref}
-                className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-[#c36b32] to-[#a94e1e] px-6 xl:px-7 py-3 text-[15px] xl:text-[17px] font-semibold text-white shadow-[0_5px_15px_rgba(189,100,45,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_9px_24px_rgba(189,100,45,0.3)]"
+                className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-[#304332] to-[#304332] px-6 xl:px-7 py-3 text-[15px] xl:text-[17px] font-semibold text-white shadow-[0_5px_15px_rgba(189,100,45,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_9px_24px_rgba(189,100,45,0.3)]"
               >
                 <span className="relative z-10">{navbarContentData.contactLabel}</span>
 
@@ -166,7 +162,7 @@ export default function Navbar() {
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label={menuOpen ? navbarContentData.closeMenuLabel : navbarContentData.openMenuLabel}
               aria-expanded={menuOpen}
-              className="lg:hidden relative z-[110] flex h-11 w-11 items-center justify-center rounded-xl bg-[#fff4ed] text-[#bd642d] transition-all duration-300 hover:bg-[#bd642d] hover:text-white"
+              className="lg:hidden relative z-[110] flex h-11 w-11 items-center justify-center rounded-xl bg-[#fff4ed] text-[#304332] transition-all duration-300 hover:bg-[#304332] hover:text-white"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
@@ -222,8 +218,8 @@ export default function Navbar() {
                         aria-current={isActive ? "location" : undefined}
                         className={`group flex items-center justify-between border-b border-gray-100 py-4 text-[16px] font-semibold transition-all duration-300 ${
                           isActive
-                            ? "text-[#bd642d]"
-                            : "text-[#101828] hover:pl-2 hover:text-[#bd642d]"
+                            ? "text-[#304332]"
+                            : "text-[#101828] hover:pl-2 hover:text-[#304332]"
                         }`}
                       >
                         <span>{link.name}</span>
@@ -231,7 +227,7 @@ export default function Navbar() {
                         {isActive && (
                           <motion.span
                             layoutId="mobileActive"
-                            className="h-2 w-2 rounded-full bg-[#bd642d]"
+                            className="h-2 w-2 rounded-full bg-[#304332]"
                           />
                         )}
                       </Link>
@@ -244,7 +240,7 @@ export default function Navbar() {
               <Link
                 href={navbarContentData.contactHref}
                 onClick={() => setMenuOpen(false)}
-                className="group mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#c36b32] to-[#a94e1e] px-6 py-4 text-[16px] font-semibold text-white shadow-lg shadow-orange-900/15 transition-all duration-300 hover:shadow-xl"
+                className="group mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#304332] to-[#304332] px-6 py-4 text-[16px] font-semibold text-white shadow-lg shadow-orange-900/15 transition-all duration-300 hover:shadow-xl"
               >
                 {navbarContentData.contactLabel}
 
