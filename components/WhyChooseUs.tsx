@@ -3,6 +3,7 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
+import { Suspense } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { whyChooseUsContentData } from "@/data";
 
@@ -79,88 +80,87 @@ export default function WhyChooseUs() {
           transition={{ duration: 0.9 }}
           className="relative mt-14 md:mt-28"
         >
-          <Swiper
-            modules={[Autoplay, Navigation, Pagination]}
-            loop={features.length > 3}
-            speed={1000}
-            spaceBetween={16}
-            slidesPerView={1}
-            grabCursor={true}
-            watchOverflow={true}
-            autoplay={{
-              delay: 3000,
-              disableOnInteraction: false,
-              pauseOnMouseEnter: true,
-            }}
-            navigation={{
-              prevEl: ".why-prev",
-              nextEl: ".why-next",
-            }}
-            pagination={{
-              el: ".why-pagination",
-              clickable: true,
-            }}
-            breakpoints={{
-              480: {
-                slidesPerView: 1,
-                spaceBetween: 16,
-              },
-              640: {
-                slidesPerView: 2,
-                spaceBetween: 16,
-              },
-              768: {
-                slidesPerView: 2,
-                spaceBetween: 12,
-              },
-              1024: {
-                slidesPerView: 3,
-                spaceBetween: 12,
-              },
-            }}
-            className="why-choose-swiper !overflow-visible"
-          >
-            {features.map((feature) => (
-              <SwiperSlide key={feature.id} className="h-auto">
-                <motion.article
-                  initial="rest"
-                  whileHover="hover"
-                  className={`group relative aspect-[1.12/1] min-h-[300px] w-full overflow-hidden bg-[#e9e8df] sm:min-h-[320px] md:aspect-[0.9/1] md:min-h-0 ${feature.position}`}
-                >
-                  {/* Background Image */}
-                  <Image
-                    src={feature.image}
-                    alt={feature.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover object-center transition-transform duration-[1200ms] ease-out group-hover:scale-110"
-                  />
+          <Suspense fallback={null}>
+            <Swiper
+              modules={[Autoplay, Navigation, Pagination]}
+              loop={features.length > 3}
+              speed={1000}
+              spaceBetween={16}
+              slidesPerView={1}
+              grabCursor={true}
+              watchOverflow={true}
+              autoplay={{
+                delay: 3000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }}
+              navigation={{
+                prevEl: ".why-prev",
+                nextEl: ".why-next",
+              }}
+              pagination={{
+                el: ".why-pagination",
+                clickable: true,
+              }}
+              breakpoints={{
+                480: {
+                  slidesPerView: 1,
+                  spaceBetween: 16,
+                },
+                640: {
+                  slidesPerView: 2,
+                  spaceBetween: 16,
+                },
+                768: {
+                  slidesPerView: 2,
+                  spaceBetween: 12,
+                },
+                1024: {
+                  slidesPerView: 3,
+                  spaceBetween: 12,
+                },
+              }}
+              className="why-choose-swiper !overflow-visible"
+            >
+              {features.map((feature, index) => (
+                <SwiperSlide key={index} className="h-auto">
+                  <motion.article
+                    initial="rest"
+                    whileHover="hover"
+                    className={`group relative aspect-[1.12/1] min-h-[300px] w-full overflow-hidden bg-[#e9e8df] sm:min-h-[320px] md:aspect-[0.9/1] md:min-h-0 ${feature.position}`}
+                  >
+                    {/* Background Image */}
+                    <Image
+                      src={feature.image}
+                      alt={feature.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover object-center transition-transform duration-[1200ms] ease-out group-hover:scale-110"
+                    />
 
-                  {/* Image Overlay */}
-                  <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
+                    <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
 
-                  {/* Content Panel */}
-                  <div className="absolute left-0 top-0 z-10 flex min-h-[145px] w-[76%] flex-col justify-center bg-[#CDD0C2] p-5 transition-all duration-500 group-hover:bg-[#d6d9ca] sm:min-h-[158px] sm:p-6 lg:p-6">
+                    <div className="absolute left-0 top-0 z-10 flex min-h-[145px] w-[76%] flex-col justify-center bg-[#CDD0C2] p-5 transition-all duration-500 group-hover:bg-[#d6d9ca] sm:min-h-[158px] sm:p-6 lg:p-6">
+                      {/* Number */}
+                      <span className="mb-2 text-[10px] font-semibold tracking-[0.2em] text-[#667361] opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                        {feature.id} / {String(features.length).padStart(2, "0")}
+                      </span>
 
-                    {/* Number */}
-                    <span className="mb-2 text-[10px] font-semibold tracking-[0.2em] text-[#667361] opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                      {feature.id} / {String(features.length).padStart(2, "0")}
-                    </span>
+                      {/* Title */}
+                      <h3 className="text-xl font-bold leading-tight tracking-tight text-[#304332] sm:text-[22px] lg:text-[23px]">
+                        {feature.title}
+                      </h3>
 
-                    {/* Title */}
-                    <h3 className="text-xl font-bold leading-tight tracking-tight text-[#304332] sm:text-[22px] lg:text-[23px]">
-                      {feature.title}
-                    </h3>
-
-                    {/* Description */}
-                    <p className="mt-4 max-w-[280px] text-[13px] leading-[1.65] text-[#3f4b3d] sm:text-sm">
-                      {feature.description}
-                    </p>
-                  </div>
-                </motion.article>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+                      {/* Description */}
+                      <p className="mt-4 max-w-[280px] text-[13px] leading-[1.65] text-[#3f4b3d] sm:text-sm">
+                        {feature.description}
+                      </p>
+                    </div>
+                  </motion.article>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </Suspense>
 
           
           <div className="mt-9 flex items-center justify-between">

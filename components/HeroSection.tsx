@@ -121,7 +121,7 @@ export default function HeroSection() {
       <div className="absolute bottom-7 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3">
         {slides.map((slide, index) => (
           <button
-            key={slide.id}
+            key={index}
             onClick={() => setCurrent(index)}
             aria-label={`Go to slide ${index + 1}`}
             aria-current={current === index ? "true" : undefined}

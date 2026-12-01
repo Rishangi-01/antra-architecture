@@ -75,9 +75,9 @@ export default function ServicesSection() {
           viewport={{ once: true, amount: 0.12 }}
           className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-9 lg:gap-y-14"
         >
-          {services.map((service) => (
+          {services.map((service, index) => (
             <motion.article
-              key={service.id}
+              key={index}
               variants={cardVariants}
               className="group flex flex-col items-center text-center"
             >

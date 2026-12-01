@@ -171,7 +171,7 @@ export default function ClientTestimonials() {
 
                     </div>
                   </div>
-                  
+
 
 
                 </div>
@@ -237,7 +237,7 @@ export default function ClientTestimonials() {
               <div className="flex items-center gap-2">
                 {testimonials.map((item, index) => (
                   <button
-                    key={item.id}
+                    key={index}
                     onClick={() => setActiveIndex(index)}
                     aria-label={`Go to testimonial ${index + 1}`}
                     aria-current={activeIndex === index ? "true" : undefined}

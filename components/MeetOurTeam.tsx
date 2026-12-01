@@ -153,7 +153,7 @@ export default function MeetOurTeam() {
 
               return (
                 <motion.a
-                  key={member.id}
+                  key={index}
                   onMouseEnter={() => setActiveMember(index)}
                   onFocus={() => setActiveMember(index)}
                   variants={{

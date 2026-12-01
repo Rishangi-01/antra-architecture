@@ -112,7 +112,7 @@ export default function ProjectsSlider() {
 
               {services.map((service, index) => (
                 <div
-                  key={service.id}
+                  key={index}
                   className="min-w-0 shrink-0 grow-0 basis-[88%] pl-3 sm:basis-1/2 sm:pl-4 lg:basis-1/3 lg:pl-[22px]"
                 >
                   <motion.article

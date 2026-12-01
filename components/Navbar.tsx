@@ -101,7 +101,7 @@ export default function Navbar() {
 
                 return (
                   <motion.div
-                    key={link.id}
+                    key={index}
                     initial={{ opacity: 0, y: -12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
@@ -207,7 +207,7 @@ export default function Navbar() {
 
                   return (
                     <motion.div
-                      key={link.id}
+                      key={index}
                       initial={{ opacity: 0, x: -15 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.06 }}
