@@ -3,8 +3,15 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { whyChooseUsContentData } from "@/data";
+
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Navigation, Pagination } from "swiper/modules";
+
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
 const features = whyChooseUsContentData.features.map((feature, index) => ({
   id: String(index + 1).padStart(2, "0"),
@@ -14,30 +21,6 @@ const features = whyChooseUsContentData.features.map((feature, index) => ({
   position: feature.position,
 }));
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.18,
-    },
-  },
-};
-
-const cardVariants = {
-  hidden: {
-    opacity: 0,
-    y: 55,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.85,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  },
-};
-
 export default function WhyChooseUs() {
   return (
     <section
@@ -46,7 +29,7 @@ export default function WhyChooseUs() {
     >
       <div className="mx-auto max-w-[1600px]">
 
-        {/* ================= HEADER ================= */}
+        {/* HEADER */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-[0.9fr_1.5fr] md:items-start">
 
           {/* Left Heading */}
@@ -60,10 +43,10 @@ export default function WhyChooseUs() {
             <h2 className="max-w-[190px] text-3xl font-bold leading-[1.2] tracking-tight text-[#304332] sm:text-4xl lg:text-[34px]">
               {whyChooseUsContentData.heading}
               <br />
-              {whyChooseUsContentData.headingMiddle} {whyChooseUsContentData.highlight}
+              {whyChooseUsContentData.headingMiddle}{" "}
+              {whyChooseUsContentData.highlight}
             </h2>
 
-            {/* Circular Arrow */}
             <motion.a
               href="#why-choose-list"
               aria-label={whyChooseUsContentData.tablistLabel}
@@ -87,56 +70,149 @@ export default function WhyChooseUs() {
           </motion.p>
         </div>
 
-        {/* ================= FEATURE CARDS ================= */}
+        {/* CAROUSEL */}
         <motion.div
           id="why-choose-list"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.08 }}
-          className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 md:mt-28 md:grid-cols-3 md:gap-3 lg:gap-3"
+          initial={{ opacity: 0, y: 45 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.9 }}
+          className="relative mt-14 md:mt-28"
         >
-          {features.map((feature) => (
-            <motion.article
-              key={feature.id}
-              variants={cardVariants}
-              className={`group relative aspect-[1.12/1] min-h-[300px] w-full overflow-hidden bg-[#e9e8df] sm:min-h-[320px] md:aspect-[0.9/1] md:min-h-0 ${feature.position}`}
-            >
-              {/* Background Image */}
-              <Image
-                src={feature.image}
-                alt={feature.title}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover object-center transition-transform duration-[1200ms] ease-out group-hover:scale-110"
-              />
+          <Swiper
+            modules={[Autoplay, Navigation, Pagination]}
+            loop={features.length > 3}
+            speed={1000}
+            spaceBetween={16}
+            slidesPerView={1}
+            grabCursor={true}
+            watchOverflow={true}
+            autoplay={{
+              delay: 3000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }}
+            navigation={{
+              prevEl: ".why-prev",
+              nextEl: ".why-next",
+            }}
+            pagination={{
+              el: ".why-pagination",
+              clickable: true,
+            }}
+            breakpoints={{
+              480: {
+                slidesPerView: 1,
+                spaceBetween: 16,
+              },
+              640: {
+                slidesPerView: 2,
+                spaceBetween: 16,
+              },
+              768: {
+                slidesPerView: 2,
+                spaceBetween: 12,
+              },
+              1024: {
+                slidesPerView: 3,
+                spaceBetween: 12,
+              },
+            }}
+            className="why-choose-swiper !overflow-visible"
+          >
+            {features.map((feature) => (
+              <SwiperSlide key={feature.id} className="h-auto">
+                <motion.article
+                  initial="rest"
+                  whileHover="hover"
+                  className={`group relative aspect-[1.12/1] min-h-[300px] w-full overflow-hidden bg-[#e9e8df] sm:min-h-[320px] md:aspect-[0.9/1] md:min-h-0 ${feature.position}`}
+                >
+                  {/* Background Image */}
+                  <Image
+                    src={feature.image}
+                    alt={feature.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover object-center transition-transform duration-[1200ms] ease-out group-hover:scale-110"
+                  />
 
-              {/* Subtle Image Overlay */}
-              <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
+                  {/* Image Overlay */}
+                  <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
 
-              {/* Content Panel */}
-              <div className="absolute left-0 top-0 z-10 flex min-h-[145px] w-[76%] flex-col justify-center bg-[#CDD0C2] p-5 transition-all duration-500 group-hover:bg-[#d6d9ca] sm:min-h-[158px] sm:p-6 lg:p-6">
+                  {/* Content Panel */}
+                  <div className="absolute left-0 top-0 z-10 flex min-h-[145px] w-[76%] flex-col justify-center bg-[#CDD0C2] p-5 transition-all duration-500 group-hover:bg-[#d6d9ca] sm:min-h-[158px] sm:p-6 lg:p-6">
 
-                {/* Number */}
-                <span className="mb-2 text-[10px] font-semibold tracking-[0.2em] text-[#667361] opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                  {feature.id} / 04
-                </span>
+                    {/* Number */}
+                    <span className="mb-2 text-[10px] font-semibold tracking-[0.2em] text-[#667361] opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                      {feature.id} / {String(features.length).padStart(2, "0")}
+                    </span>
 
-                {/* Title */}
-                <h3 className="text-xl font-bold leading-tight tracking-tight text-[#304332] sm:text-[22px] lg:text-[23px]">
-                  {feature.title}
-                </h3>
+                    {/* Title */}
+                    <h3 className="text-xl font-bold leading-tight tracking-tight text-[#304332] sm:text-[22px] lg:text-[23px]">
+                      {feature.title}
+                    </h3>
 
-                {/* Description */}
-                <p className="mt-4 max-w-[280px] text-[13px] leading-[1.65] text-[#3f4b3d] sm:text-sm">
-                  {feature.description}
-                </p>
-              </div>
-            </motion.article>
-          ))}
+                    {/* Description */}
+                    <p className="mt-4 max-w-[280px] text-[13px] leading-[1.65] text-[#3f4b3d] sm:text-sm">
+                      {feature.description}
+                    </p>
+                  </div>
+                </motion.article>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+
+          
+          <div className="mt-9 flex items-center justify-between">
+
+          
+            <div className="why-pagination flex items-center gap-2" />
+
+         
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                aria-label="Previous slide"
+                className="why-prev flex h-11 w-11 items-center justify-center rounded-full border border-[#304332]/30 text-[#304332] transition-all duration-300 hover:border-[#304332] hover:bg-[#304332] hover:text-white active:scale-90"
+              >
+                <ChevronLeft size={20} strokeWidth={1.5} />
+              </button>
+
+              <button
+                type="button"
+                aria-label="Next slide"
+                className="why-next flex h-11 w-11 items-center justify-center rounded-full border border-[#304332]/30 text-[#304332] transition-all duration-300 hover:border-[#304332] hover:bg-[#304332] hover:text-white active:scale-90"
+              >
+                <ChevronRight size={20} strokeWidth={1.5} />
+              </button>
+            </div>
+          </div>
         </motion.div>
-
+ 
       </div>
+
+      
+      <style jsx global>{`
+        .why-pagination .swiper-pagination-bullet {
+          width: 8px;
+          height: 8px;
+          background: #304332;
+          opacity: 0.25;
+          border-radius: 20px;
+          transition: all 0.4s ease;
+          cursor: pointer;
+        }
+
+        .why-pagination .swiper-pagination-bullet-active {
+          width: 28px;
+          opacity: 1;
+          background: #304332;
+        }
+
+        .why-choose-swiper {
+          padding-bottom: 5px;
+        }
+      `}</style>
     </section>
   );
 }

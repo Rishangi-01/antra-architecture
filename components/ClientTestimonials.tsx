@@ -168,16 +168,11 @@ export default function ClientTestimonials() {
                         ))}
                       </div>
 
-                      <span className="text-[10px] font-medium text-[#343a35]">
-                        {activeTestimonial.reviews}
-                      </span>
+
                     </div>
                   </div>
+                  
 
- 
-                  <p className="max-w-[330px] text-[12px] font-semibold leading-[1.5] text-[#171b18] sm:pt-1 lg:text-[13px]">
-                    {activeTestimonial.description}
-                  </p>
 
                 </div>
 

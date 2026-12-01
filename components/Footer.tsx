@@ -13,23 +13,22 @@ import {
 import {
   FaFacebookF,
   FaInstagram,
+  FaLinkedinIn,
   FaYoutube,
-  FaTwitter,
-} from "react-icons/fa";
-import { footerContentData, finSecureBrandData, navbarContentData } from "@/data";
+  FaXTwitter,
+} from "react-icons/fa6";
+import type { IconType } from "react-icons";
+import { footerContentData, finSecureBrandData } from "@/data";
 
-const iconMap = {
+const iconMap: Record<string, IconType> = {
   facebook: FaFacebookF,
   instagram: FaInstagram,
+  linkedin: FaLinkedinIn,
   youtube: FaYoutube,
-  twitter: FaTwitter,
+  x: FaXTwitter,
 };
 const quickLinks = footerContentData.quickLinks;
 const usefulLinks = footerContentData.teamLinks;
-const socialLinks = footerContentData.socialLinks.map((social) => ({
-  ...social,
-  icon: iconMap[social.icon as keyof typeof iconMap] ?? FaFacebookF,
-}));
 
 const containerVariants = {
   hidden: {},
@@ -113,11 +112,11 @@ export default function Footer() {
               href={footerContentData.contactDetails[2].href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-4 flex max-w-[260px] items-start gap-2 text-[12px] leading-[1.55] text-white/85 transition-colors duration-300 hover:text-[#304332]"
+              className="group mt-4 flex max-w-[260px] items-start gap-2 text-[12px] leading-[1.55] text-white/85 transition-colors duration-300 hover:text-[#fff]"
             >
               <MapPin
                 size={15}
-                className="mt-0.5 shrink-0 text-[#304332] transition-transform duration-300 group-hover:-translate-y-1"
+                className="mt-0.5 shrink-0 text-[#fff] transition-transform duration-300 group-hover:-translate-y-1"
               />
               <span>
                 {footerContentData.contactDetails[2].text}
@@ -136,7 +135,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="group flex w-fit items-center gap-1 text-[13px] font-semibold tracking-[-0.04em] text-white/95 transition-colors duration-300 hover:text-[#304332]"
+                    className="group flex w-fit items-center gap-1 text-[13px] font-semibold tracking-[-0.04em] text-white/95 transition-colors duration-300 hover:text-[#fff]"
                   >
                     <span>{link.name}</span>
                     <ArrowUpRight
@@ -160,7 +159,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="group flex w-fit items-center gap-1 text-[13px] font-semibold tracking-[-0.04em] text-white/95 transition-colors duration-300 hover:text-[#304332]"
+                    className="group flex w-fit items-center gap-1 text-[13px] font-semibold tracking-[-0.04em] text-white/95 transition-colors duration-300 hover:text-[#fff]"
                   >
                     <span>{link.name}</span>
                     <ArrowUpRight
@@ -179,16 +178,16 @@ export default function Footer() {
         
             <a
               href={footerContentData.contactDetails[0].href}
-              className="group w-fit text-[20px] font-bold tracking-[-0.045em] text-[#304332] transition-colors duration-300 hover:text-white sm:text-[22px]"
+              className="group w-fit text-[20px] font-bold tracking-[-0.045em] text-[#fff] transition-colors duration-300 hover:text-white sm:text-[22px]"
             >
               {footerContentData.contactDetails[0].text}
-              <span className="mt-0.5 block h-px w-full origin-left scale-x-100 bg-[#304332] transition-transform duration-300 group-hover:scale-x-75" />
+              <span className="mt-0.5 block h-px w-full origin-left scale-x-100 bg-[#fff] transition-transform duration-300 group-hover:scale-x-75" />
             </a>
 
         
             <a
               href={footerContentData.contactDetails[1].href}
-              className="group mt-4 flex w-fit items-center gap-2 text-[19px] font-bold tracking-[-0.045em] text-white transition-colors duration-300 hover:text-[#304332] sm:text-[21px]"
+              className="group mt-4 flex w-fit items-center gap-2 text-[19px] font-bold tracking-[-0.045em] text-white transition-colors duration-300 hover:text-[#fff] sm:text-[21px]"
             >
               {footerContentData.contactDetails[1].text}
               <ArrowUpRight
@@ -200,8 +199,8 @@ export default function Footer() {
         
             <div className="mt-12 flex flex-wrap items-center gap-x-2 gap-y-3">
 
-              {socialLinks.map((social, index) => {
-                const Icon = social.icon;
+              {footerContentData.socialLinks.map((social, index) => {
+                const Icon = iconMap[social.icon];
 
                 return (
                   <div
@@ -213,18 +212,19 @@ export default function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={social.name}
-                      className="group flex items-center gap-1.5 text-[12px] font-semibold text-white/90 transition-colors duration-300 hover:text-[#304332]"
+                      className="group flex items-center gap-1.5 text-[12px] font-semibold text-white/90 transition-colors duration-300 hover:text-[#fff]"
                     >
-                      <Icon
-                        size={13}
-                        className="transition-transform duration-300 group-hover:-translate-y-0.5"
-                      />
-                      <span>{social.name}</span>
+                      {Icon && (
+                        <Icon
+                          size={16}
+                          className="transition-transform duration-300 group-hover:-translate-y-0.5"
+                        />
+                      )}
                     </a>
 
-                    {index !== socialLinks.length - 1 && (
+                    {index !== footerContentData.socialLinks.length - 1 && (
                       <span className="text-[12px] text-white/60">
-                        -
+                        
                       </span>
                     )}
                   </div>
@@ -251,7 +251,7 @@ export default function Footer() {
               href={footerContentData.copyrightDesignerHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#304332] transition-colors duration-300 hover:text-white"
+              className="text-[#fff] transition-colors duration-300 hover:text-white"
             >
               {footerContentData.copyrightDesigner}
             </a>

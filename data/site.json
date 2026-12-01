@@ -3495,27 +3495,27 @@
         "socialLinks": [
           {
             "name": "Facebook",
-            "href": "#",
+            "href": "https://facebook.com/",
             "icon": "facebook"
           },
           {
             "name": "LinkedIn",
-            "href": "#",
+            "href": "https://linkedin.com/",
             "icon": "linkedin"
           },
           {
             "name": "Instagram",
-            "href": "#",
+            "href": "https://instagram.com/",
             "icon": "instagram"
           },
           {
             "name": "YouTube",
-            "href": "#",
+            "href": "https://youtube.com/",
             "icon": "youtube"
           },
           {
             "name": "X",
-            "href": "#",
+            "href": "https://x.com/",
             "icon": "x"
           }
         ],

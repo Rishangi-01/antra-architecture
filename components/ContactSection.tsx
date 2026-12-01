@@ -187,7 +187,10 @@ export default function ContactSection() {
             </h2>
 
             <p className="mt-5 max-w-[340px] text-[13px] leading-[1.8] text-[#535c55]">
-              {contactContentData.details[0].value}
+              <MapPin size={15} strokeWidth={1.7} className="inline-block" />
+              <span className="ml-3">                                                                                                        
+                {contactContentData.details[0].value}
+              </span>
             </p>
 
    
