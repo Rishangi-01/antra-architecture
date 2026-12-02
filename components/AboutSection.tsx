@@ -10,7 +10,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="w-full bg-white px-4 py-10 sm:px-6 lg:px-7 lg:py-12"
+      className="w-full bg-white px-5 sm:px-8 lg:px-10 py-12 sm:py-20 lg:py-20"
     >
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-3 md:grid-cols-[1.8fr_0.9fr] lg:min-h-[480px]">
 

@@ -75,7 +75,7 @@ export default function Navbar() {
         }}
         className="fixed top-0 bg-[#cdd0c2c9] left-0 z-[100] w-full backdrop-blur-xl shadow-[0_3px_20px_rgba(0,0,0,0.035)]"
       >
-        <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-10 xl:px-14">
+        <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-10">
           <div className="h-[76px] lg:h-[86px] flex items-center justify-between">
 
             <Link

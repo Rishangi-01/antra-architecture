@@ -17,7 +17,7 @@ export default function MeetOurTeam() {
   return (
     <section
       id="team"
-      className="relative w-full overflow-hidden bg-[#f7f7f6] px-5 py-16 sm:px-8 sm:py-20 lg:px-[5.5%] lg:py-24"
+      className="relative w-full overflow-hidden bg-[#f7f7f6] px-5 sm:px-8 lg:px-10 py-12 sm:py-20 lg:py-20"
     >
       
       <div

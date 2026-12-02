@@ -1315,6 +1315,7 @@
             "eyebrow": "Our Services",
             "title": "Services",
             "highlight": "",
+            "description": "Expertise and security-cleared professionals.",
             "text": "",
             "buttonLabel": "Contact Us",
             "serviceDetailsHref": "#services",
@@ -2830,6 +2831,7 @@
       },
       "projects": {
         "heading": "Our Projects",
+        "description": "Explore our diverse portfolio of architectural and construction projects, showcasing our expertise and commitment to excellence.",
         "headingAccent": ".",
         "previousLabel": "Previous slide",
         "nextLabel": "Next slide",

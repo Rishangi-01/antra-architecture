@@ -62,7 +62,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative w-full overflow-hidden bg-[#f5f5f4] px-5 py-16 sm:px-8 sm:py-20 lg:px-[4.7%] lg:py-24"
+      className="relative w-full overflow-hidden bg-[#f5f5f4] px-5 sm:px-8 lg:px-10 py-12 sm:py-20 lg:py-20"
     >
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-12 lg:grid-cols-[2.15fr_1fr] lg:gap-16 xl:gap-20">
 

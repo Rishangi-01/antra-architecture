@@ -26,14 +26,14 @@ export default function WhyChooseUs() {
   return (
     <section
       id="why-choose-us"
-      className="relative w-full overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-[3.2%] lg:py-24"
+      className="relative w-full overflow-hidden bg-white px-5 sm:px-8 lg:px-10 py-12 sm:py-20 lg:py-20"
     >
-      <div className="mx-auto max-w-[1600px]">
+      <div className="mx-auto max-w-[1600px] overflow-hidden">
 
-        {/* HEADER */}
+     
         <div className="grid grid-cols-1 gap-6 md:grid-cols-[0.9fr_1.5fr] md:items-start">
 
-          {/* Left Heading */}
+         
           <motion.div
             initial={{ opacity: 0, x: -35 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -59,7 +59,7 @@ export default function WhyChooseUs() {
             </motion.a>
           </motion.div>
 
-          {/* Right Description */}
+          
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -71,7 +71,7 @@ export default function WhyChooseUs() {
           </motion.p>
         </div>
 
-        {/* CAROUSEL */}
+        
         <motion.div
           id="why-choose-list"
           initial={{ opacity: 0, y: 45 }}

@@ -74,37 +74,56 @@ export default function ProjectsSlider() {
   return (
     <section
       id="projects"
-      className="w-full overflow-hidden bg-[#f1f4f0] py-12 sm:py-16 lg:py-20"
+      className="w-full overflow-hidden bg-[#f1f4f0] py-12 sm:py-20 lg:py-20"
     >
-      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-9">
+      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-10">
 
-        <motion.div
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.5 }}
-                  transition={{ duration: 0.7 }}
-                  className="mb-12 text-center sm:mb-14 lg:mb-16"
-                >
-                  <h2 className="text-3xl font-bold tracking-tight text-[#222222] sm:text-4xl lg:text-[42px]">
-                    {projectsContentData.heading}
-                  </h2>
-        
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: 55 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, delay: 0.3 }}
-                    className="mx-auto mt-4 h-[3px] bg-[#9b8176]"
-                  />
-                </motion.div>
+                {/* HEADER */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-[0.9fr_1.5fr] md:items-start">
+
+          {/* Left Heading */}
+          <motion.div
+            initial={{ opacity: 0, x: -35 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="flex items-start justify-between gap-5"
+          >
+            <h2 className="max-w-[290px] text-3xl font-bold leading-[1.2] tracking-tight text-[#304332] sm:text-4xl lg:text-[34px]">
+              {projectsContentData.heading}
+            </h2>
+
+            <motion.a
+              href="#projects-list"
+              aria-label={projectsContentData.heading}
+              whileHover={{ scale: 1.12, rotate: 45 }}
+              whileTap={{ scale: 0.9 }}
+              className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#304332] bg-[#fdfcf4] text-[#304332] transition-colors duration-300 hover:bg-[#304332] hover:text-white"
+            >
+              <ArrowRight size={20} strokeWidth={1.3} />
+            </motion.a>
+          </motion.div>
+
+          {/* Right Description */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-base font-medium leading-relaxed text-[#304332] sm:text-lg md:pt-1 lg:text-[18px]"
+          >
+            {projectsContentData.description}
+          </motion.p>
+        </div>
 
         {/* Slider */}
         <motion.div
+         id="projects-list"
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.8 }}
-          className="relative"
+          className="relative mt-14 md:mt-28"
         >
           <div className="overflow-hidden" ref={emblaRef}>
             <div className="-ml-3 flex touch-pan-y sm:-ml-4 lg:-ml-[22px]">
