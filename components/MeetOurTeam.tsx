@@ -38,7 +38,7 @@ export default function MeetOurTeam() {
       
       <div className="pointer-events-none absolute right-10 top-0 hidden h-28 w-52 rotate-45 border-b border-l border-[#304332]/10 lg:block" />
 
-      <div className="relative z-10 mx-auto max-w-[1450px]">
+      <div className="relative z-10 mx-auto max-w-[1600px]">
 
        
         <div className="grid grid-cols-1 gap-6 md:grid-cols-[0.85fr_2fr] md:gap-10 lg:gap-14">

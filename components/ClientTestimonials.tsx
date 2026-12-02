@@ -57,7 +57,7 @@ export default function ClientTestimonials() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="mx-auto max-w-[1450px]">
+      <div className="mx-auto max-w-[1600px]">
 
  
         <div className="grid grid-cols-1 gap-6 md:grid-cols-[0.85fr_2fr] md:gap-10 lg:gap-12">

@@ -87,7 +87,6 @@ export default function ProjectsSlider() {
                 >
                   <h2 className="text-3xl font-bold tracking-tight text-[#222222] sm:text-4xl lg:text-[42px]">
                     {projectsContentData.heading}
-                    <span className="ml-2 text-[#9b8176]">{projectsContentData.headingAccent}</span>
                   </h2>
         
                   <motion.div
@@ -179,7 +178,7 @@ export default function ProjectsSlider() {
               <button
                 onClick={scrollNext}
                 aria-label={projectsContentData.nextLabel}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#304332] text-white transition-all duration-300 hover:bg-[#64765e]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#304332]/30 text-[#304332] transition-all duration-300 hover:bg-[#304332] hover:text-white"
               >
                 <ArrowRight size={19} />
               </button>

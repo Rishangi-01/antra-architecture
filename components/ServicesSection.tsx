@@ -44,7 +44,7 @@ export default function ServicesSection() {
       id="services"
       className="relative w-full overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
     >
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-[1600px]">
 
         <motion.div
           initial={{ opacity: 0, y: 25 }}
@@ -55,7 +55,6 @@ export default function ServicesSection() {
         >
           <h2 className="text-3xl font-bold tracking-tight text-[#222222] sm:text-4xl lg:text-[42px]">
             {insuranceServicesContentData.title}
-            <span className="ml-2 text-[#9b8176]">{insuranceServicesContentData.highlight || "."}</span>
           </h2>
 
           <motion.div
